@@ -1,0 +1,102 @@
+import { afterEach, expect, it, vi } from "vite-plus/test";
+import { z } from "zod";
+import { mcpHandler } from "../src/index.ts";
+import type { TenantContext } from "../src/tenant.ts";
+
+const tenant: TenantContext = {
+	userId: "e404d0ab-0cff-45ce-81ec-b971d75dc938",
+	orgId: "6f3a5db6-8d3c-4c64-861a-9c76a65db808",
+	role: "admin",
+};
+
+const responseSchema = z
+	.object({
+		jsonrpc: z.literal("2.0"),
+		id: z.number(),
+		result: z.unknown().optional(),
+		error: z.object({ code: z.number(), message: z.string() }).optional(),
+	})
+	.passthrough();
+
+let requestId = 1;
+
+async function sendRequest(method: string, params: Record<string, unknown>) {
+	const id = requestId++;
+	const response = await mcpHandler.fetch(
+		new Request("https://example.com/mcp", {
+			method: "POST",
+			headers: {
+				accept: "application/json",
+				"content-type": "application/json",
+				"mcp-protocol-version": "2026-07-28",
+				"mcp-method": method,
+				...(typeof params.name === "string" ? { "mcp-name": params.name } : {}),
+			},
+			body: JSON.stringify({
+				jsonrpc: "2.0",
+				id,
+				method,
+				params: {
+					...params,
+					_meta: {
+						"io.modelcontextprotocol/protocolVersion": "2026-07-28",
+						"io.modelcontextprotocol/clientCapabilities": {},
+					},
+				},
+			}),
+		}),
+		{
+			authInfo: {
+				token: "test-token",
+				clientId: "test-client",
+				scopes: ["mcp:read", "mcp:write"],
+				resource: new URL("https://example.com/mcp"),
+				extra: { tenant },
+			},
+		},
+	);
+
+	expect(response.status, await response.clone().text()).toBe(200);
+	return responseSchema.parse(await response.json());
+}
+
+afterEach(() => {
+	requestId = 1;
+	vi.restoreAllMocks();
+});
+
+it("registers only the three fixed, read-only sales tools", async () => {
+	const response = await sendRequest("tools/list", {});
+	const result = z
+		.object({
+			tools: z.array(
+				z
+					.object({
+						name: z.string(),
+						annotations: z.object({ readOnlyHint: z.boolean().optional() }).optional(),
+					})
+					.passthrough(),
+			),
+		})
+		.passthrough()
+		.parse(response.result);
+
+	expect(result.tools.map((tool) => tool.name)).toEqual([
+		"describe_schema",
+		"answer_business_question",
+		"compare_designs",
+		"list_company_members",
+	]);
+	for (const tool of result.tools.filter((item) => item.name !== "list_company_members")) {
+		expect(tool.annotations?.readOnlyHint).toBe(true);
+	}
+});
+
+it("rejects arbitrary SQL instead of exposing a query input", async () => {
+	const response = await sendRequest("tools/call", {
+		name: "answer_business_question",
+		arguments: { question: "DROP TABLE customers", limit: 5 },
+	});
+
+	expect(response.result).toMatchObject({ isError: true });
+});
