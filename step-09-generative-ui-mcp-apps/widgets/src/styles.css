@@ -1,0 +1,152 @@
+:root {
+	font-family: system-ui, sans-serif;
+	color-scheme: light dark;
+	font-synthesis: none;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+	min-width: 0;
+	min-height: 100%;
+	margin: 0;
+}
+
+body {
+	padding: 14px;
+	background: var(--color-background-primary, #fff);
+	color: var(--color-text-primary, #202124);
+	font-size: 14px;
+}
+
+.widget {
+	--border: var(--color-border-primary, #d8dce3);
+	--muted: var(--color-text-secondary, #667085);
+	--accent: var(--color-accent, #3157d5);
+	width: 100%;
+}
+
+.widget[data-theme="dark"] {
+	--border: var(--color-border-primary, #424650);
+	--muted: var(--color-text-secondary, #b2b8c2);
+	--accent: var(--color-accent, #8ea5ff);
+}
+
+.widget h2 {
+	margin: 0 0 10px;
+	font-size: 16px;
+}
+
+.muted,
+.status {
+	color: var(--muted);
+}
+
+.table-wrap {
+	max-width: 100%;
+	overflow-x: auto;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	white-space: nowrap;
+}
+
+th,
+td {
+	padding: 9px 11px;
+	border-bottom: 1px solid var(--border);
+	text-align: left;
+}
+
+th {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+tr:last-child td {
+	border-bottom: 0;
+}
+
+.chart-list {
+	display: grid;
+	gap: 10px;
+}
+
+.chart-row {
+	display: grid;
+	grid-template-columns: minmax(72px, 120px) minmax(50px, 1fr) auto;
+	align-items: center;
+	gap: 9px;
+}
+
+.chart-label,
+.chart-value {
+	font-size: 12px;
+}
+
+.chart-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bar-track {
+	height: 12px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.bar {
+	height: 100%;
+	min-width: 2px;
+	border-radius: inherit;
+	background: var(--accent);
+}
+
+form {
+	display: grid;
+	gap: 12px;
+}
+
+label {
+	display: grid;
+	gap: 5px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+input,
+select,
+button {
+	min-height: 38px;
+	border: 1px solid var(--border);
+	border-radius: 7px;
+	padding: 8px 10px;
+	font: inherit;
+}
+
+button {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: #fff;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+button:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.status[role="alert"] {
+	color: #b42318;
+}
