@@ -1,0 +1,10 @@
+{
+	"questions": [
+		{ "query": "Find the Vaccine Transit Cooler, SKU-4471-B", "expectedSku": "SKU-4471-B" },
+		{ "query": "Look up the reusable gel pack set SKU-2280-C", "expectedSku": "SKU-2280-C" },
+		{
+			"query": "Search for thermal shipping labels with code SKU-3118-L",
+			"expectedSku": "SKU-3118-L"
+		}
+	]
+}

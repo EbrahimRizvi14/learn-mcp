@@ -1,0 +1,67 @@
+{
+	"threshold": 0.45,
+	"minimumAnswerableRecall": 1,
+	"minimumCorrectAbstentions": 2,
+	"questions": [
+		{
+			"company": "shared",
+			"query": "What is the largest discount a distributor can get on a big order, and who must approve it?",
+			"expected": { "document": "discounts.md", "line": 1 }
+		},
+		{
+			"company": "shared",
+			"query": "How many completed purchases does a new buyer need before qualifying for volume pricing?",
+			"expected": { "document": "discounts.md", "line": 2 }
+		},
+		{
+			"company": "shared",
+			"query": "How many days can a buyer send back unopened stock, and what order detail is needed?",
+			"expected": { "document": "returns.md", "line": 1 }
+		},
+		{
+			"company": "shared",
+			"query": "May a customer return refrigerated or frozen items after opening them?",
+			"expected": { "document": "returns.md", "line": 2 }
+		},
+		{
+			"company": "shared",
+			"query": "What happens to deliveries when a bill is late by more than two weeks?",
+			"expected": { "document": "credit-terms.md", "line": 2 }
+		},
+		{
+			"company": "shared",
+			"query": "What time does the warehouse open on Saturday?",
+			"expected": "abstain"
+		},
+		{
+			"company": "enterprise",
+			"query": "What is the largest discount a distributor can get on a big order, and who must approve it?",
+			"expected": { "document": "discounts.md", "line": 1 }
+		},
+		{
+			"company": "enterprise",
+			"query": "How many completed purchases does a new buyer need before qualifying for volume pricing?",
+			"expected": { "document": "discounts.md", "line": 2 }
+		},
+		{
+			"company": "enterprise",
+			"query": "How many days can a buyer send back unopened stock, and what order detail is needed?",
+			"expected": { "document": "returns.md", "line": 1 }
+		},
+		{
+			"company": "enterprise",
+			"query": "May a customer return refrigerated or frozen items after opening them?",
+			"expected": { "document": "returns.md", "line": 2 }
+		},
+		{
+			"company": "enterprise",
+			"query": "What happens to deliveries when a bill is late by more than two weeks?",
+			"expected": { "document": "credit-terms.md", "line": 2 }
+		},
+		{
+			"company": "enterprise",
+			"query": "What time does the warehouse open on Saturday?",
+			"expected": "abstain"
+		}
+	]
+}
